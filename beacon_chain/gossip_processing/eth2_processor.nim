@@ -223,7 +223,7 @@ proc processSignedBeaconBlock*(
 
   # Start of block processing - in reality, we have already gone through SSZ
   # decoding at this stage, which may be significant
-  debug "Block received", delay
+  info "Block received", slot=signedBlock.message.slot, blck, blockRoot, delay
 
   let v =
     self.dag.validateBeaconBlock(self.quarantine, signedBlock, wallTime, {})
@@ -286,7 +286,7 @@ proc processBlobSidecar*(
 
   # Potential under/overflows are fine; would just create odd metrics and logs
   let delay = wallTime - block_header.slot.start_beacon_time
-  debug "Blob received", delay
+  info "Blob received", delay
 
   let v =
     self.dag.validateBlobSidecar(self.quarantine, self.blobQuarantine,
