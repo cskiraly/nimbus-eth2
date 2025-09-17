@@ -137,7 +137,7 @@ func stabilitySubnets*(tracker: ActionTracker, slot: Slot): AttnetBits =
     allSubnetBits
   else:
     var res: AttnetBits
-    if tracker.knownValidators.len > 0:
+    if tracker.knownValidators.len >= 0: # HERE subscribe to subnets
       for subnetId in compute_subscribed_subnets(tracker.nodeId, slot.epoch):
         res[subnetId.int] = true
     res

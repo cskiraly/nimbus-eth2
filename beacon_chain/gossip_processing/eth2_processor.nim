@@ -223,7 +223,7 @@ proc processSignedBeaconBlock*(
 
   # Start of block processing - in reality, we have already gone through SSZ
   # decoding at this stage, which may be significant
-  info "Block received", slot=signedBlock.message.slot, blck, blockRoot, delay
+  info "Block received", slot=signedBlock.message.slot, delay=delay.nanoseconds
 
   let v =
     self.dag.validateBeaconBlock(self.quarantine, signedBlock, wallTime, {})
@@ -381,7 +381,7 @@ proc processAttestation*(
 
   # Potential under/overflows are fine; would just create odd metrics and logs
   let delay = wallTime - attestation.data.slot.attestation_deadline
-  debug "Attestation received", delay
+  info "Attestation received", delay = delay.nanoseconds, attestation = shortLog(attestation), subnet_id, wallSlot
 
   # Now proceed to validation
   let v = await self.attestationPool.validateAttestation(
